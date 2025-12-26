@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برا السالفة - المشاهير</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #FF6BCB;
+            --secondary-color: #6BFFD8;
+            --dark-color: #2A2D43;
+            --accent-color: #FFD166;
+            --light-color: #F8F7FF;
+            --success-color: #0FA3B1;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* الوضع الليلي */
+        .night-mode {
+            --primary-color: #E91E63;
+            --secondary-color: #00BCD4;
+            --dark-color: #121212;
+            --accent-color: #FF9800;
+            --light-color: #E0E0E0;
+            --success-color: #4CAF50;
+            --card-bg: rgba(30, 30, 30, 0.95);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Baloo Bhaijaan 2', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #FFCCE1 0%, #D4F1FF 100%);
+            color: #2A2D43;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+
+        .night-mode body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: var(--light-color);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* شريط القائمة العلوية */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            border: 3px solid var(--primary-color);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .night-mode .top-bar {
+            background: rgba(40, 40, 60, 0.95);
+            border-color: var(--primary-color);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.8rem;
+            color: var(--primary-color);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(5deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(-5px) rotate(-5deg); }
+        }
+
+        .logo-text {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* قائمة الإعدادات */
+        .menu-btn {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 12px;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(255, 107, 203, 0.3);
+        }
+
+        .menu-btn:hover {
+            transform: rotate(90deg) scale(1.1);
+            box-shadow: 0 8px 20px rgba(255, 107, 203, 0.5);
+        }
+
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: flex-end;
+            z-index: 1000;
+        }
+
+        .menu-content {
+            width: 350px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.95));
+            height: 100%;
+            padding: 30px;
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.2);
+            overflow-y: auto;
+            animation: slideIn 0.3s ease;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .night-mode .menu-content {
+            background: linear-gradient(135deg, rgba(40, 40, 60, 0.98), rgba(30, 30, 40, 0.95));
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .close-menu {
+            background: transparent;
+            border: none;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-menu:hover {
+            transform: scale(1.2);
+        }
+
+        .menu-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            border: 2px solid var(--secondary-color);
+        }
+
+        .night-mode .menu-section {
+            background: rgba(60, 60, 80, 0.7);
+        }
+
+        .menu-title {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .night-mode .toggle-switch {
+            background: rgba(80, 80, 100, 0.9);
+        }
+
+        .toggle-switch:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background: rgba(255, 107, 203, 0.3);
+            border-radius: 15px;
+            transition: var(--transition);
+        }
+
+        .switch::after {
+            content: '';
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: var(--transition);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .toggle-switch.active .switch {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .toggle-switch.active .switch::after {
+            transform: translateX(30px);
+        }
+
+        .designer-info {
+            background: linear-gradient(135deg, rgba(255, 107, 203, 0.1), rgba(107, 255, 216, 0.1));
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .night-mode .designer-info {
+            background: linear-gradient(135deg, rgba(233, 30, 99, 0.1), rgba(0, 188, 212, 0.1));
+        }
+
+        .designer-info p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 1.1rem;
+        }
+
+        .night-mode .designer-info p {
+            color: var(--light-color);
+        }
+
+        /* شاشات اللعبة */
+        .game-screen {
+            display: none;
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            border: 4px solid var(--primary-color);
+            margin-bottom: 40px;
+            animation: fadeIn 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-screen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+            border-radius: 25px 25px 0 0;
+        }
+
+        .active-screen {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        h1, h2, h3 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .tagline {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.4rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .night-mode .tagline {
+            color: #aaa;
+        }
+
+        /* شاشة التحميل */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #FFCCE1 0%, #D4F1FF 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            transition: opacity 0.5s ease;
+        }
+
+        .night-mode .loading-screen {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .loading-content {
+            text-align: center;
+            max-width: 600px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            border: 4px solid var(--primary-color);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s infinite;
+        }
+
+        .night-mode .loading-content {
+            background: rgba(40, 40, 60, 0.95);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2); }
+            50% { transform: scale(1.02); box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3); }
+            100% { transform: scale(1); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2); }
+        }
+
+        .loading-icon {
+            font-size: 6rem;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            animation: spin 3s infinite linear, float 3s infinite ease-in-out;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .loading-text {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            font-weight: 800;
+        }
+
+        .loading-subtext {
+            font-size: 1.4rem;
+            color: #666;
+            margin-bottom: 50px;
+            line-height: 1.6;
+        }
+
+        .night-mode .loading-subtext {
+            color: #aaa;
+        }
+
+        .loading-bar {
+            width: 100%;
+            height: 15px;
+            background: rgba(255, 107, 203, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            border: 2px solid var(--primary-color);
+        }
+
+        .loading-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            width: 0%;
+            border-radius: 8px;
+            transition: width 0.3s ease;
+        }
+
+        /* العناصر العامة */
+        .players-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .player-tag {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: var(--transition);
+            border: 3px solid transparent;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .player-tag:hover {
+            transform: translateY(-8px) scale(1.05);
+            border-color: var(--accent-color);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .player-tag i {
+            color: var(--accent-color);
+            font-size: 1.5rem;
+        }
+
+        .pass-screen {
+            text-align: center;
+            padding: 60px 30px;
+        }
+
+        .pass-icon {
+            font-size: 6rem;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            animation: bounce 2s infinite;
+        }
+
+        .pass-text {
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .pass-instruction {
+            font-size: 1.6rem;
+            margin-bottom: 50px;
+            color: #666;
+            line-height: 1.6;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            border: 3px dashed var(--secondary-color);
+        }
+
+        .night-mode .pass-instruction {
+            background: rgba(60, 60, 80, 0.9);
+            color: #ccc;
+        }
+
+        .role-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.98));
+            border-radius: 25px;
+            padding: 50px 40px;
+            text-align: center;
+            margin: 40px auto;
+            max-width: 600px;
+            border: 5px solid var(--accent-color);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            transition: var(--transition);
+            animation: float 3s infinite ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .night-mode .role-card {
+            background: linear-gradient(135deg, rgba(60, 60, 80, 0.95), rgba(50, 50, 70, 0.98));
+        }
+
+        .role-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+        }
+
+        .role-title {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .celebrity-name {
+            font-size: 3.5rem;
+            color: var(--secondary-color);
+            margin: 40px 0;
+            text-shadow: 0 0 20px rgba(107, 255, 216, 0.5);
+            animation: glow 2s infinite alternate;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--secondary-color), #0FA3B1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            padding: 20px;
+            border-radius: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 4px solid var(--primary-color);
+        }
+
+        .night-mode .celebrity-name {
+            background-color: rgba(60, 60, 80, 0.9);
+        }
+
+        @keyframes glow {
+            from { 
+                text-shadow: 0 0 10px rgba(107, 255, 216, 0.5), 
+                           0 0 20px rgba(107, 255, 216, 0.3); 
+            }
+            to { 
+                text-shadow: 0 0 20px rgba(107, 255, 216, 0.8), 
+                           0 0 40px rgba(107, 255, 216, 0.5),
+                           0 0 60px rgba(107, 255, 216, 0.3); 
+            }
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 20px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            min-width: 220px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.7s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), #FF4DA6);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary-color), #0FA3B1);
+            color: white;
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent-color), #FF9E4A);
+            color: #333;
+        }
+
+        .btn:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn:active {
+            transform: translateY(-4px) scale(1.02);
+        }
+
+        .form-group {
+            margin-bottom: 35px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 20px;
+            border-radius: 15px;
+            border: 3px solid var(--primary-color);
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #333;
+            font-size: 1.3rem;
+            transition: var(--transition);
+            font-family: 'Baloo Bhaijaan 2', sans-serif;
+        }
+
+        .night-mode input, .night-mode select {
+            background-color: rgba(80, 80, 100, 0.9);
+            color: var(--light-color);
+            border-color: var(--primary-color);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 20px rgba(255, 209, 102, 0.4);
+            transform: translateY(-3px);
+        }
+
+        /* شاشة اللعب */
+        .play-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(255, 107, 203, 0.1), rgba(107, 255, 216, 0.1));
+            border-radius: 20px;
+            border: 3px solid var(--primary-color);
+        }
+
+        .night-mode .play-header {
+            background: linear-gradient(135deg, rgba(233, 30, 99, 0.1), rgba(0, 188, 212, 0.1));
+        }
+
+        .round-info, .timer-container, .turn-info {
+            text-align: center;
+            flex: 1;
+        }
+
+        .round-title, .turn-title {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .night-mode .round-title, .night-mode .turn-title {
+            color: #aaa;
+        }
+
+        .round-number, .turn-number {
+            font-size: 3rem;
+            color: var(--primary-color);
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .timer {
+            font-size: 4.5rem;
+            color: var(--secondary-color);
+            text-shadow: 0 0 20px rgba(107, 255, 216, 0.5);
+            font-family: 'Courier New', monospace;
+            font-weight: 800;
+            animation: pulse 1.5s infinite;
+        }
+
+        .question-display {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.95));
+            padding: 40px;
+            border-radius: 25px;
+            margin: 40px 0;
+            border-left: 8px solid var(--secondary-color);
+            text-align: center;
+            animation: slideIn 0.5s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .night-mode .question-display {
+            background: linear-gradient(135deg, rgba(60, 60, 80, 0.9), rgba(70, 70, 90, 0.95));
+        }
+
+        .question-text {
+            font-size: 2.5rem;
+            margin: 30px 0;
+            line-height: 1.6;
+            color: var(--primary-color);
+            font-weight: 700;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .question-instruction {
+            font-size: 1.4rem;
+            color: #666;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            border: 2px dashed var(--accent-color);
+        }
+
+        .night-mode .question-instruction {
+            background: rgba(80, 80, 100, 0.7);
+            color: #ccc;
+        }
+
+        /* شاشات التصويت */
+        .vote-screen {
+            text-align: center;
+            padding: 50px 30px;
+        }
+
+        .vote-instruction {
+            font-size: 1.6rem;
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            border: 3px solid var(--primary-color);
+        }
+
+        .night-mode .vote-instruction {
+            background: rgba(60, 60, 80, 0.9);
+            color: #ccc;
+        }
+
+        .vote-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .vote-option {
+            padding: 22px 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 3px solid var(--primary-color);
+            border-radius: 20px;
+            color: #333;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            min-width: 200px;
+            font-size: 1.3rem;
+            flex: 1;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .night-mode .vote-option {
+            background: rgba(80, 80, 100, 0.9);
+            color: var(--light-color);
+        }
+
+        .vote-option:hover {
+            background: rgba(255, 107, 203, 0.1);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .vote-option.selected {
+            background: linear-gradient(135deg, var(--primary-color), #FF4DA6);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 30px rgba(255, 107, 203, 0.5);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* شاشة كشف برا السالفة */
+        .reveal-screen {
+            text-align: center;
+            padding: 60px 30px;
+        }
+
+        .reveal-icon {
+            font-size: 6rem;
+            color: var(--secondary-color);
+            margin-bottom: 40px;
+            animation: bounce 1.5s infinite;
+        }
+
+        .reveal-title {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            font-weight: 800;
+        }
+
+        .reveal-player {
+            font-size: 4rem;
+            color: var(--secondary-color);
+            margin: 40px 0;
+            font-weight: 800;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255, 107, 203, 0.1), rgba(107, 255, 216, 0.1));
+            border-radius: 25px;
+            border: 5px solid var(--accent-color);
+            animation: pulse 2s infinite;
+        }
+
+        .night-mode .reveal-player {
+            background: linear-gradient(135deg, rgba(233, 30, 99, 0.1), rgba(0, 188, 212, 0.1));
+        }
+
+        /* شاشة تخمين المشهور */
+        .guess-screen {
+            text-align: center;
+            padding: 50px 30px;
+        }
+
+        .guess-instruction {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 50px;
+            line-height: 1.6;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            border: 3px solid var(--accent-color);
+        }
+
+        .night-mode .guess-instruction {
+            background: rgba(60, 60, 80, 0.9);
+        }
+
+        .guess-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        @media (max-width: 768px) {
+            .guess-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .guess-option {
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 3px solid var(--primary-color);
+            border-radius: 20px;
+            color: #333;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .night-mode .guess-option {
+            background: rgba(80, 80, 100, 0.9);
+            color: var(--light-color);
+        }
+
+        .guess-option:hover {
+            background: rgba(255, 107, 203, 0.1);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .guess-option.selected {
+            background: linear-gradient(135deg, var(--primary-color), #FF4DA6);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 40px rgba(255, 107, 203, 0.6);
+            color: white;
+            transform: scale(1.08);
+        }
+
+        /* شاشة النتائج */
+        .results-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 5px solid var(--primary-color);
+        }
+
+        .result-icon {
+            font-size: 5rem;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            animation: bounce 1.5s infinite;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.98));
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            border: 4px solid var(--primary-color);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .night-mode .result-card {
+            background: linear-gradient(135deg, rgba(60, 60, 80, 0.95), rgba(70, 70, 90, 0.98));
+        }
+
+        .result-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            border-color: var(--accent-color);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+        }
+
+        .result-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .player-rank {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .player-name {
+            font-size: 2rem;
+            margin: 30px 0 15px;
+            color: var(--primary-color);
+            font-weight: 800;
+        }
+
+        .player-role {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .points-badge {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50px;
+            padding: 15px 30px;
+            font-weight: 800;
+            display: inline-block;
+            margin-top: 20px;
+            font-size: 1.8rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border: 3px solid white;
+        }
+
+        .night-mode .points-badge {
+            border-color: var(--dark-color);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 3px solid rgba(255, 107, 203, 0.3);
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .night-mode .footer {
+            color: #aaa;
+        }
+
+        /* تصميم متجاوب */
+        @media (max-width: 992px) {
+            .play-header {
+                flex-direction: column;
+                gap: 25px;
+            }
+            
+            .round-info, .timer-container, .turn-info {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .top-bar {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            .logo-text {
+                font-size: 1.8rem;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .game-screen {
+                padding: 30px 20px;
+            }
+            
+            .btn {
+                min-width: 100%;
+                padding: 18px 30px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .timer {
+                font-size: 3.5rem;
+            }
+            
+            .celebrity-name {
+                font-size: 2.5rem;
+                padding: 15px;
+            }
+            
+            .question-text {
+                font-size: 2rem;
+                min-height: 100px;
+            }
+            
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .loading-content {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+            
+            .loading-text {
+                font-size: 2rem;
+            }
+            
+            .loading-icon {
+                font-size: 4rem;
+            }
+            
+            .reveal-player {
+                font-size: 2.8rem;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شاشة التحميل -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-icon">
+                <i class="fas fa-gamepad"></i>
+            </div>
+            <h2 class="loading-text">برا السالفة - المشاهير</h2>
+            <p class="loading-subtext">جاري تجهيز اللعبة... استعدوا لمغامرة ممتعة مع المشاهير!</p>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loadingProgress"></div>
+            </div>
+            <p style="margin-top: 30px; color: #666;">لعبة عائلية ممتعة تجمع الأحباب</p>
+        </div>
+    </div>
+
+    <!-- قائمة الإعدادات -->
+    <div class="menu-overlay" id="menuOverlay">
+        <div class="menu-content">
+            <div class="menu-header">
+                <h3><i class="fas fa-cog"></i> الإعدادات</h3>
+                <button class="close-menu" id="closeMenu">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="menu-section">
+                <h4 class="menu-title"><i class="fas fa-moon"></i> الوضع الليلي</h4>
+                <div class="toggle-switch" id="darkModeToggle">
+                    <span>تفعيل الوضع الليلي</span>
+                    <div class="switch"></div>
+                </div>
+            </div>
+            
+            <div class="menu-section">
+                <h4 class="menu-title"><i class="fas fa-user"></i> عن المصممة</h4>
+                <div class="designer-info">
+                    <p>مرحباً! أنا ماسه المحاسنة مصممة هذه اللعبة ♡</p>
+                    <p>صممت هذه اللعبة كبداية لسلسلة ألعاب عائلية ممتعة، بهدف جمع العائلة والأصدقاء حول تجربة لعب تفاعلية ومسلية.</p>
+                    <p>أتمنى أن تنال إعجابكم وتستمتعوا بها كما استمتعت بصنعها لكم!</p>
+                    <p>تذكر: المتعة الحقيقية في اللحظات التي نشاركها مع أحبابنا.</p>
+                </div>
+            </div>
+            
+            <div class="menu-section">
+                <h4 class="menu-title"><i class="fas fa-info-circle"></i> حول اللعبة</h4>
+                <p>لعبة "برا السالفة - المشاهير" هي لعبة جماعية تعتمد على التخمين والتكتيك. لاعب واحد يكون خارج السالفة ويحاول تخمين المشهور، بينما يحاول الآخرون معرفة من هو خارج السالفة!</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- الشريط العلوي -->
+        <div class="top-bar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="logo-text">برا السالفة</div>
+            </div>
+            
+            <button class="menu-btn" id="menuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- شاشة الإعداد -->
+        <div id="setupScreen" class="game-screen active-screen">
+            <h1><i class="fas fa-gamepad"></i> إعداد اللعبة</h1>
+            <p class="tagline">جهز أسماء اللاعبين واستعدوا للبدء!</p>
+            
+            <div class="form-group">
+                <label for="playerCount"><i class="fas fa-users"></i> عدد اللاعبين (3-8)</label>
+                <input type="number" id="playerCount" min="3" max="8" value="4">
+            </div>
+            
+            <div id="playerNamesContainer">
+                <!-- سيتم إضافة حقول أسماء اللاعبين هنا ديناميكيًا -->
+            </div>
+            
+            <div class="controls">
+                <button class="btn btn-primary" id="startGameBtn">
+                    <i class="fas fa-play"></i> بدء اللعبة
+                </button>
+            </div>
+        </div>
+        
+        <!-- شاشة تمرير الهاتف -->
+        <div id="passScreen" class="game-screen">
+            <div class="pass-screen">
+                <div class="pass-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h2 class="pass-text" id="passPlayerName"></h2>
+                <p class="pass-instruction" id="passInstruction"></p>
+                <div class="controls">
+                    <button class="btn btn-accent" id="nextPassBtn">
+                        <i class="fas fa-forward"></i> التالي
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- شاشة عرض الدور -->
+        <div id="roleScreen" class="game-screen">
+            <h2><i class="fas fa-user-secret"></i> دورك السري</h2>
+            <div id="roleDisplay" class="role-card">
+                <!-- سيتم عرض الدور هنا ديناميكيًا -->
+            </div>
+            <div class="controls">
+                <button class="btn btn-primary" id="continueRoleBtn">
+                    <i class="fas fa-check"></i> فهمت دوري
+                </button>
+            </div>
+        </div>
+        
+        <!-- شاشة اللعب -->
+        <div id="playScreen" class="game-screen">
+            <div class="play-header">
+                <div class="round-info">
+                    <div class="round-title">الجولة</div>
+                    <div class="round-number"><span id="currentRound">1</span>/<span id="totalRounds">3</span></div>
+                </div>
+                <div class="timer-container">
+                    <div class="timer" id="timer">30</div>
+                </div>
+                <div class="turn-info">
+                    <div class="turn-title">الدور</div>
+                    <div class="turn-number"><span id="currentTurn">1</span>/<span id="totalTurns">8</span></div>
+                </div>
+            </div>
+            
+            <div class="question-display">
+                <h3><i class="fas fa-comment-alt"></i> الآن دور:</h3>
+                <div class="question-text" id="questionText"></div>
+                <p class="question-instruction">اسأل سؤالاً يساعد الجميع (ما عدا برا السالفة) على معرفة المشهور</p>
+            </div>
+            
+            <div class="controls">
+                <button class="btn btn-accent" id="nextQuestionBtn">
+                    <i class="fas fa-forward"></i> الدور التالي
+                </button>
+            </div>
+        </div>
+        
+        <!-- شاشة تصويت اللاعبين (كل لاعب على حدة) -->
+        <div id="voteScreen" class="game-screen">
+            <div class="vote-screen">
+                <div class="pass-icon">
+                    <i class="fas fa-vote-yea"></i>
+                </div>
+                <h2 class="pass-text" id="votePlayerName"></h2>
+                <p class="vote-instruction" id="voteInstruction"></p>
+                
+                <div class="vote-options" id="playerVoteOptions">
+                    <!-- سيتم عرض خيارات التصويت هنا ديناميكيًا -->
+                </div>
+                
+                <div class="controls">
+                    <button class="btn btn-accent" id="submitVoteBtn">
+                        <i class="fas fa-check"></i> تأكيد التصويت
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- شاشة كشف برا السالفة -->
+        <div id="revealScreen" class="game-screen">
+            <div class="reveal-screen">
+                <div class="reveal-icon">
+                    <i class="fas fa-user-secret"></i>
+                </div>
+                <h2 class="reveal-title">برا السالفة هو...</h2>
+                <div class="reveal-player" id="revealPlayerName"></div>
+                <p class="vote-instruction">الآن دور برا السالفة لتخمين المشهور!</p>
+                <div class="controls">
+                    <button class="btn btn-primary" id="continueToGuessBtn">
+                        <i class="fas fa-forward"></i> التالي
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- شاشة تخمين المشهور (لبرا السالفة) -->
+        <div id="guessScreen" class="game-screen">
+            <div class="guess-screen">
+                <h2><i class="fas fa-search"></i> تخمين المشهور</h2>
+                <p class="guess-instruction" id="guessInstruction"></p>
+                
+                <div class="guess-options" id="celebrityOptions">
+                    <!-- سيتم عرض خيارات المشاهير هنا ديناميكيًا -->
+                </div>
+                
+                <div class="controls">
+                    <button class="btn btn-primary" id="submitGuessBtn">
+                        <i class="fas fa-check"></i> تأكيد التخمين
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- شاشة النتائج -->
+        <div id="resultsScreen" class="game-screen">
+            <div class="results-header">
+                <div class="result-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h2>نتائج الجولة <span id="resultsRound">1</span></h2>
+                <p id="roundSummary" style="font-size: 1.3rem; color: #666; margin-top: 15px;">ملخص نتائج الجولة</p>
+            </div>
+            
+            <div class="results-grid" id="scoreboard">
+                <!-- سيتم عرض النتائج هنا ديناميكيًا -->
+            </div>
+            
+            <div class="controls">
+                <button class="btn btn-accent" id="nextRoundBtn">
+                    <i class="fas fa-redo"></i> الجولة التالية
+                </button>
+                <button class="btn btn-primary" id="newGameBtn">
+                    <i class="fas fa-plus-circle"></i> لعبة جديدة
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>لعبة "برا السالفة - المشاهير" | لعبة عائلية ممتعة تجمع الأحباب</p>
+            <p>جميع الحقوق محفوظة © 2023</p>
+        </div>
+    </div>
+
+    <script>
+        // قاعدة بيانات المشاهير
+        const celebritiesDB = [
+            // ممثلين
+            "عادل إمام", "أحمد حلمي", "باميلا كيك", "محمد رمضان", "تيم حسن",
+            "قصي خوري", "باسل خياط", "ظافر العابدين", "ناصر القصبي", "كوشي (ربابي)",
+            "جورج قرداحي", "يسرا", "النمس", "نادين نسيب نجيم", "سيرين عبدالنور",
+            "ماغي بو غصن", "عصام ابن ابو عصام", "ابو بدر", "فوزية باب الحارة",
+            
+            // مطربين
+            "عمرو دياب", "تامر حسني", "محمد حماقي", "راغب علامة", "كاظم الساهر",
+            "وائل كفوري", "أصالة نصري", "إليسا", "شيرين عبدالوهاب", "نانسي عجرم",
+            "أحلام", "حسين الجسمي", "ماجد المهندس", "عاصي الحلاني", "فضل شاكر",
+            "فيروز", "عبدالحليم حافظ", "ملحم زين", "تولييت", "أنغام",
+            
+            // مشاهير سوشيال ميديا
+            "زين كرزون", "أنس بوخش", "جو حطاب", "ناجي القاق", "ابن حدوتة",
+            "أحمد الخطيب", "نور ستارز", "موسى التعمري", "أسامة مروة", "شريف فؤاد",
+            "محمد مشيع", "عبدالله النصيب", "بندريتا (بندر الشمري)", "أبو فلة", "احمد ابو الروب",
+            "نارين بيوتي", "نورمار", "مهاوش", "روزا", "يزن نعيمات"
+        ];
+
+        // حالة اللعبة
+        const gameState = {
+            players: [],
+            playerCount: 4,
+            currentScreen: "setup",
+            currentPassIndex: 0,
+            currentRolePlayerIndex: 0,
+            currentPlayerIndex: 0,
+            currentVoteIndex: 0,
+            currentRound: 1,
+            totalRounds: 3,
+            timer: 30,
+            timerInterval: null,
+            isNightMode: false,
+            outOfSalafPlayerIndex: -1,
+            celebrity: "",
+            scores: {},
+            usedCelebrities: [],
+            currentTurn: 1,
+            totalTurns: 0,
+            celebrityGuess: "",
+            isOutOfSalafGuessCorrect: false,
+            votes: {},
+            roundScores: {},
+            currentVotes: {}
+        };
+
+        // عناصر DOM
+        const loadingScreen = document.getElementById('loadingScreen');
+        const loadingProgress = document.getElementById('loadingProgress');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenu = document.getElementById('closeMenu');
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        
+        const setupScreen = document.getElementById('setupScreen');
+        const passScreen = document.getElementById('passScreen');
+        const roleScreen = document.getElementById('roleScreen');
+        const playScreen = document.getElementById('playScreen');
+        const voteScreen = document.getElementById('voteScreen');
+        const revealScreen = document.getElementById('revealScreen');
+        const guessScreen = document.getElementById('guessScreen');
+        const resultsScreen = document.getElementById('resultsScreen');
+        
+        const playerCountInput = document.getElementById('playerCount');
+        const playerNamesContainer = document.getElementById('playerNamesContainer');
+        const startGameBtn = document.getElementById('startGameBtn');
+        const passPlayerName = document.getElementById('passPlayerName');
+        const passInstruction = document.getElementById('passInstruction');
+        const nextPassBtn = document.getElementById('nextPassBtn');
+        const roleDisplay = document.getElementById('roleDisplay');
+        const continueRoleBtn = document.getElementById('continueRoleBtn');
+        const currentRound = document.getElementById('currentRound');
+        const totalRounds = document.getElementById('totalRounds');
+        const timer = document.getElementById('timer');
+        const currentTurn = document.getElementById('currentTurn');
+        const totalTurns = document.getElementById('totalTurns');
+        const questionText = document.getElementById('questionText');
+        const nextQuestionBtn = document.getElementById('nextQuestionBtn');
+        
+        // عناصر شاشة التصويت
+        const votePlayerName = document.getElementById('votePlayerName');
+        const voteInstruction = document.getElementById('voteInstruction');
+        const playerVoteOptions = document.getElementById('playerVoteOptions');
+        const submitVoteBtn = document.getElementById('submitVoteBtn');
+        
+        // عناصر شاشة الكشف
+        const revealPlayerName = document.getElementById('revealPlayerName');
+        const continueToGuessBtn = document.getElementById('continueToGuessBtn');
+        
+        // عناصر شاشة التخمين
+        const guessInstruction = document.getElementById('guessInstruction');
+        const celebrityOptions = document.getElementById('celebrityOptions');
+        const submitGuessBtn = document.getElementById('submitGuessBtn');
+        
+        // عناصر شاشة النتائج
+        const resultsRound = document.getElementById('resultsRound');
+        const roundSummary = document.getElementById('roundSummary');
+        const scoreboard = document.getElementById('scoreboard');
+        const nextRoundBtn = document.getElementById('nextRoundBtn');
+        const newGameBtn = document.getElementById('newGameBtn');
+
+        // تهيئة اللعبة
+        function initGame() {
+            // عرض شاشة التحميل
+            showLoadingScreen();
+            
+            // إضافة مستمعي الأحداث
+            playerCountInput.addEventListener('input', generatePlayerNameInputs);
+            startGameBtn.addEventListener('click', startGame);
+            nextPassBtn.addEventListener('click', nextPass);
+            continueRoleBtn.addEventListener('click', continueRole);
+            nextQuestionBtn.addEventListener('click', nextTurn);
+            submitVoteBtn.addEventListener('click', submitVote);
+            continueToGuessBtn.addEventListener('click', continueToGuess);
+            submitGuessBtn.addEventListener('click', submitGuess);
+            nextRoundBtn.addEventListener('click', nextRound);
+            newGameBtn.addEventListener('click', newGame);
+            
+            // إعدادات القائمة
+            menuBtn.addEventListener('click', () => {
+                menuOverlay.style.display = 'flex';
+            });
+            
+            closeMenu.addEventListener('click', () => {
+                menuOverlay.style.display = 'none';
+            });
+            
+            darkModeToggle.addEventListener('click', toggleDarkMode);
+            
+            // إغلاق القائمة بالنقر خارجها
+            menuOverlay.addEventListener('click', (e) => {
+                if (e.target === menuOverlay) {
+                    menuOverlay.style.display = 'none';
+                }
+            });
+            
+            // توليد حقول أسماء اللاعبين أول مرة
+            generatePlayerNameInputs();
+        }
+
+        // عرض شاشة التحميل
+        function showLoadingScreen() {
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 25;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    
+                    // إخفاء شاشة التحميل بعد تأخير بسيط
+                    setTimeout(() => {
+                        loadingScreen.style.opacity = '0';
+                        setTimeout(() => {
+                            loadingScreen.style.display = 'none';
+                        }, 500);
+                    }, 500);
+                }
+                loadingProgress.style.width = `${progress}%`;
+            }, 200);
+        }
+
+        // تبديل الوضع الليلي/النهاري
+        function toggleDarkMode() {
+            gameState.isNightMode = !gameState.isNightMode;
+            darkModeToggle.classList.toggle('active');
+            
+            if (gameState.isNightMode) {
+                document.body.classList.add('night-mode');
+            } else {
+                document.body.classList.remove('night-mode');
+            }
+        }
+
+        // توليد حقول أسماء اللاعبين بناءً على العدد
+        function generatePlayerNameInputs() {
+            playerNamesContainer.innerHTML = '';
+            const count = parseInt(playerCountInput.value);
+            gameState.playerCount = count;
+            
+            for (let i = 1; i <= count; i++) {
+                const div = document.createElement('div');
+                div.className = 'form-group';
+                div.innerHTML = `
+                    <label for="player${i}"><i class="fas fa-user"></i> اسم اللاعب ${i}</label>
+                    <input type="text" id="player${i}" placeholder="أدخل اسم اللاعب" value="اللاعب ${i}">
+                `;
+                playerNamesContainer.appendChild(div);
+            }
+        }
+
+        // بدء اللعبة
+        function startGame() {
+            // جمع أسماء اللاعبين
+            gameState.players = [];
+            gameState.scores = {};
+            gameState.roundScores = {};
+            gameState.usedCelebrities = [];
+            
+            for (let i = 1; i <= gameState.playerCount; i++) {
+                const playerName = document.getElementById(`player${i}`).value.trim() || `اللاعب ${i}`;
+                gameState.players.push(playerName);
+                gameState.scores[playerName] = 0;
+                gameState.roundScores[playerName] = 0;
+            }
+            
+            // تعيين لاعب "برا السالفة" عشوائيًا
+            gameState.outOfSalafPlayerIndex = Math.floor(Math.random() * gameState.playerCount);
+            
+            // اختيار مشهور عشوائي
+            gameState.celebrity = getRandomCelebrity();
+            
+            // إعادة تعيين حالة الجولة
+            resetRound();
+            
+            // الانتقال إلى شاشة تمرير الهاتف الأولى
+            showScreen('pass');
+            updatePassScreen();
+        }
+
+        // إعادة تعيين الجولة
+        function resetRound() {
+            gameState.currentPassIndex = 0;
+            gameState.currentRolePlayerIndex = 0;
+            gameState.currentPlayerIndex = 0;
+            gameState.currentVoteIndex = 0;
+            gameState.currentTurn = 1;
+            gameState.totalTurns = gameState.players.length * 2;
+            gameState.celebrityGuess = "";
+            gameState.votes = {};
+            gameState.currentVotes = {};
+            
+            // إعادة تعيين النقاط المؤقتة للجولة فقط (النقاط الكلية تبقى)
+            gameState.players.forEach(player => {
+                gameState.roundScores[player] = 0;
+            });
+        }
+
+        // الحصول على مشهور عشوائي
+        function getRandomCelebrity() {
+            let randomCelebrity;
+            let attempts = 0;
+            const maxAttempts = 100;
+            
+            do {
+                randomCelebrity = celebritiesDB[Math.floor(Math.random() * celebritiesDB.length)];
+                attempts++;
+                // إذا وصلنا لأقصى محاولات، نعيد استخدام مشاهير تم استخدامهم مسبقاً
+                if (attempts >= maxAttempts) {
+                    // نعيد تعيين القائمة المستخدمة لنتمكن من إعادة الاستخدام
+                    gameState.usedCelebrities = [];
+                    break;
+                }
+            } while (gameState.usedCelebrities.includes(randomCelebrity));
+            
+            gameState.usedCelebrities.push(randomCelebrity);
+            return randomCelebrity;
+        }
+
+        // عرض شاشة محددة
+        function showScreen(screenName) {
+            // إخفاء جميع الشاشات
+            setupScreen.classList.remove('active-screen');
+            passScreen.classList.remove('active-screen');
+            roleScreen.classList.remove('active-screen');
+            playScreen.classList.remove('active-screen');
+            voteScreen.classList.remove('active-screen');
+            revealScreen.classList.remove('active-screen');
+            guessScreen.classList.remove('active-screen');
+            resultsScreen.classList.remove('active-screen');
+            
+            // إظهار الشاشة المطلوبة
+            document.getElementById(`${screenName}Screen`).classList.add('active-screen');
+            gameState.currentScreen = screenName;
+            
+            // تحديث واجهة الشاشة
+            if (screenName === 'pass') {
+                updatePassScreen();
+            } else if (screenName === 'role') {
+                updateRoleScreen();
+            } else if (screenName === 'play') {
+                updatePlayScreen();
+            } else if (screenName === 'vote') {
+                updateVoteScreen();
+            } else if (screenName === 'reveal') {
+                updateRevealScreen();
+            } else if (screenName === 'guess') {
+                updateGuessScreen();
+            } else if (screenName === 'results') {
+                updateResultsScreen();
+            }
+        }
+
+        // تحديث شاشة تمرير الهاتف
+        function updatePassScreen() {
+            const playerName = gameState.players[gameState.currentPassIndex];
+            passPlayerName.textContent = playerName;
+            
+            if (gameState.currentPassIndex === gameState.currentRolePlayerIndex) {
+                passInstruction.textContent = "سترى الآن دورك السري في اللعبة... احفظه جيداً ولا تخبر أحداً!";
+            } else {
+                passInstruction.textContent = "مرر الهاتف للاعب المذكور أعلاه ولا تنظر إلى الشاشة القادمة!";
+            }
+        }
+
+        // التالي في شاشة تمرير الهاتف
+        function nextPass() {
+            if (gameState.currentPassIndex === gameState.currentRolePlayerIndex) {
+                // الانتقال إلى شاشة الدور
+                showScreen('role');
+            } else {
+                // الانتقال إلى اللاعب التالي
+                gameState.currentPassIndex++;
+                if (gameState.currentPassIndex >= gameState.players.length) {
+                    gameState.currentPassIndex = 0;
+                }
+                updatePassScreen();
+            }
+        }
+
+        // تحديث شاشة الدور
+        function updateRoleScreen() {
+            const playerName = gameState.players[gameState.currentRolePlayerIndex];
+            const isOutOfSalaf = gameState.currentRolePlayerIndex === gameState.outOfSalafPlayerIndex;
+            
+            const roleHTML = isOutOfSalaf 
+                ? `
+                    <div class="role-title">${playerName}</div>
+                    <p style="font-size: 1.5rem; margin: 20px 0;">أنت</p>
+                    <div class="celebrity-name">برا السالفة</div>
+                    <p style="font-size: 1.2rem; margin-top: 20px;">
+                        أنت اللاعب الوحيد الذي <strong>لا يعرف</strong> اسم المشهور.<br>
+                        حاول أن تندمج مع المجموعة ولا تنكشف!
+                    </p>
+                `
+                : `
+                    <div class="role-title">${playerName}</div>
+                    <p style="font-size: 1.5rem; margin: 20px 0;">المشهور هو</p>
+                    <div class="celebrity-name">${gameState.celebrity}</div>
+                    <p style="font-size: 1.2rem; margin-top: 20px;">
+                        أنت تعرف المشهور!<br>
+                        ساعد الآخرين (ما عدا برا السالفة) على معرفته من خلال أسئلتك.
+                    </p>
+                `;
+            
+            roleDisplay.innerHTML = roleHTML;
+        }
+
+        // متابعة من شاشة الدور
+        function continueRole() {
+            // الانتقال إلى اللاعب التالي
+            gameState.currentRolePlayerIndex++;
+            
+            if (gameState.currentRolePlayerIndex >= gameState.players.length) {
+                // انتهى توزيع الأدوار، ابدأ الجولة
+                startPlayingRound();
+            } else {
+                // العودة إلى شاشة تمرير الهاتف
+                gameState.currentPassIndex = gameState.currentRolePlayerIndex;
+                showScreen('pass');
+                updatePassScreen();
+            }
+        }
+
+        // بدء جولة اللعب
+        function startPlayingRound() {
+            gameState.currentRolePlayerIndex = 0;
+            gameState.currentPassIndex = 0;
+            
+            // تعيين اللاعب الأول عشوائيًا
+            gameState.currentPlayerIndex = Math.floor(Math.random() * gameState.players.length);
+            
+            // الانتقال إلى شاشة اللعب
+            showScreen('play');
+            startTimer();
+        }
+
+        // تحديث شاشة اللعب
+        function updatePlayScreen() {
+            // تحديث معلومات الجولة
+            currentRound.textContent = gameState.currentRound;
+            totalRounds.textContent = gameState.totalRounds;
+            currentTurn.textContent = gameState.currentTurn;
+            totalTurns.textContent = gameState.totalTurns;
+            
+            // تعيين اللاعب الحالي واللاعب الهدف
+            const currentPlayer = gameState.players[gameState.currentPlayerIndex];
+            let targetPlayerIndex = (gameState.currentPlayerIndex + 1) % gameState.players.length;
+            const targetPlayer = gameState.players[targetPlayerIndex];
+            
+            // عرض نص السؤال - بدون ذكر من هو برا السالفة
+            questionText.innerHTML = `${currentPlayer} يسأل ${targetPlayer}`;
+            
+            // إعادة تعيين التايمر
+            timer.textContent = gameState.timer;
+        }
+
+        // بدء التايمر
+        function startTimer() {
+            clearInterval(gameState.timerInterval);
+            gameState.timer = 30;
+            timer.textContent = gameState.timer;
+            
+            gameState.timerInterval = setInterval(() => {
+                gameState.timer--;
+                timer.textContent = gameState.timer;
+                
+                if (gameState.timer <= 0) {
+                    clearInterval(gameState.timerInterval);
+                    nextTurn();
+                }
+            }, 1000);
+        }
+
+        // الانتقال إلى الدور التالي
+        function nextTurn() {
+            clearInterval(gameState.timerInterval);
+            
+            gameState.currentTurn++;
+            
+            // التحقق إذا انتهت الجولة
+            if (gameState.currentTurn > gameState.totalTurns) {
+                // الانتقال إلى مرحلة التصويت
+                startVoting();
+                return;
+            }
+            
+            // الانتقال إلى اللاعب التالي
+            gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % gameState.players.length;
+            
+            // إعادة تشغيل التايمر
+            updatePlayScreen();
+            startTimer();
+        }
+
+        // بدء مرحلة التصويت
+        function startVoting() {
+            gameState.currentVoteIndex = 0;
+            showScreen('vote');
+            updateVoteScreen();
+        }
+
+        // تحديث شاشة التصويت
+        function updateVoteScreen() {
+            const playerName = gameState.players[gameState.currentVoteIndex];
+            votePlayerName.textContent = playerName;
+            
+            // تعليمات خاصة لكل لاعب
+            if (gameState.currentVoteIndex === gameState.outOfSalafPlayerIndex) {
+                voteInstruction.textContent = " صوّت على من تعتقد أنه برا السالفة ";
+            } else {
+                voteInstruction.textContent = "صوّت على من تعتقد أنه برا السالفة";
+            }
+            
+            // إعداد خيارات التصويت
+            playerVoteOptions.innerHTML = '';
+            
+            // عرض جميع اللاعبين ما عدا اللاعب الحالي نفسه
+            gameState.players.forEach((player, index) => {
+                if (index !== gameState.currentVoteIndex) {
+                    const option = document.createElement('div');
+                    option.className = 'vote-option';
+                    option.textContent = player;
+                    option.dataset.player = player;
+                    
+                    option.addEventListener('click', function() {
+                        // إزالة التحديد من جميع الخيارات
+                        document.querySelectorAll('.vote-option').forEach(opt => opt.classList.remove('selected'));
+                        // تحديد الخيار الحالي
+                        this.classList.add('selected');
+                        gameState.currentVotes[playerName] = player;
+                    });
+                    
+                    playerVoteOptions.appendChild(option);
+                }
+            });
+        }
+
+        // تأكيد التصويت
+        function submitVote() {
+            const playerName = gameState.players[gameState.currentVoteIndex];
+            
+            // التحقق من وجود تصويت
+            if (!gameState.currentVotes[playerName]) {
+                alert("يجب اختيار لاعب للتصويت عليه!");
+                return;
+            }
+            
+            // حفظ التصويت
+            gameState.votes[playerName] = gameState.currentVotes[playerName];
+            
+            // الانتقال إلى اللاعب التالي
+            gameState.currentVoteIndex++;
+            
+            if (gameState.currentVoteIndex >= gameState.players.length) {
+                // انتهى تصويت جميع اللاعبين
+                showRevealScreen();
+            } else {
+                // الانتقال إلى اللاعب التالي للتصويت
+                updateVoteScreen();
+            }
+        }
+
+        // عرض شاشة كشف برا السالفة
+        function showRevealScreen() {
+            showScreen('reveal');
+        }
+
+        // تحديث شاشة الكشف
+        function updateRevealScreen() {
+            const outOfSalafPlayer = gameState.players[gameState.outOfSalafPlayerIndex];
+            revealPlayerName.textContent = outOfSalafPlayer;
+        }
+
+        // متابعة من شاشة الكشف إلى تخمين المشهور
+        function continueToGuess() {
+            showScreen('guess');
+            updateGuessScreen();
+        }
+
+        // تحديث شاشة تخمين المشهور
+        function updateGuessScreen() {
+            const outOfSalafPlayer = gameState.players[gameState.outOfSalafPlayerIndex];
+            guessInstruction.textContent = `${outOfSalafPlayer} (برا السالفة)، حان وقت تخمين المشهور! اختر من القائمة التالية:`;
+            
+            // إعداد خيارات المشاهير (5 خيارات)
+            celebrityOptions.innerHTML = '';
+            const randomCelebrities = [];
+            
+            // إضافة المشهور الحقيقي
+            randomCelebrities.push(gameState.celebrity);
+            
+            // إضافة 4 مشاهير عشوائيين آخرين
+            while (randomCelebrities.length < 5) {
+                const randomCelebrity = celebritiesDB[Math.floor(Math.random() * celebritiesDB.length)];
+                if (!randomCelebrities.includes(randomCelebrity)) {
+                    randomCelebrities.push(randomCelebrity);
+                }
+            }
+            
+            // خلط المشاهير عشوائيًا
+            randomCelebrities.sort(() => Math.random() - 0.5);
+            
+            // إضافة خيارات المشاهير
+            randomCelebrities.forEach(celebrity => {
+                const option = document.createElement('div');
+                option.className = 'guess-option';
+                option.textContent = celebrity;
+                
+                option.addEventListener('click', function() {
+                    // إزالة التحديد من جميع الخيارات
+                    document.querySelectorAll('.guess-option').forEach(opt => opt.classList.remove('selected'));
+                    // تحديد الخيار الحالي
+                    this.classList.add('selected');
+                    gameState.celebrityGuess = celebrity;
+                });
+                
+                celebrityOptions.appendChild(option);
+            });
+        }
+
+        // تأكيد تخمين المشهور
+        function submitGuess() {
+            // التحقق من وجود تخمين
+            if (!gameState.celebrityGuess) {
+                alert("يجب اختيار المشهور!");
+                return;
+            }
+            
+            // تحديد إذا كان تخمين برا السالفة صحيحًا
+            gameState.isOutOfSalafGuessCorrect = gameState.celebrityGuess === gameState.celebrity;
+            
+            // حساب النقاط
+            calculateScores();
+            
+            // الانتقال إلى شاشة النتائج
+            showScreen('results');
+        }
+
+        // حساب النقاط
+        function calculateScores() {
+            const outOfSalafPlayer = gameState.players[gameState.outOfSalafPlayerIndex];
+            
+            // نقاط برا السالفة
+            if (gameState.isOutOfSalafGuessCorrect) {
+                gameState.roundScores[outOfSalafPlayer] += 100;
+                gameState.scores[outOfSalafPlayer] += 100;
+            }
+            
+            // نقاط المجموعة (كل لاعب يحصل على 50 نقطة إذا عرف من هو برا السالفة)
+            // ملاحظة: تصويت برا السالفة لا يُحتسب
+            gameState.players.forEach(player => {
+                if (player !== outOfSalafPlayer) {
+                    if (gameState.votes[player] === outOfSalafPlayer) {
+                        gameState.roundScores[player] += 50;
+                        gameState.scores[player] += 50;
+                    }
+                }
+            });
+        }
+
+        // تحديث شاشة النتائج
+        function updateResultsScreen() {
+            // تحديث معلومات الجولة
+            resultsRound.textContent = gameState.currentRound;
+            
+            // ملخص النتائج
+            const outOfSalafPlayer = gameState.players[gameState.outOfSalafPlayerIndex];
+            const correctVotes = Object.entries(gameState.votes).filter(([voter, voted]) => 
+                voter !== outOfSalafPlayer && voted === outOfSalafPlayer
+            ).length;
+            
+            const totalVoters = gameState.players.length - 1; // برا السالفة لا يُحتسب تصويته
+            
+            roundSummary.innerHTML = `
+                <p style="font-size: 1.2rem; margin-bottom: 10px;">المشهور الحقيقي: <strong style="color: var(--primary-color);">${gameState.celebrity}</strong></p>
+                <p style="font-size: 1.2rem; margin-bottom: 10px;">برا السالفة (${outOfSalafPlayer}) خمن: <strong style="color: ${gameState.isOutOfSalafGuessCorrect ? 'var(--success-color)' : 'var(--secondary-color)'};">${gameState.celebrityGuess}</strong></p>
+                <p style="font-size: 1.2rem; margin-bottom: 10px;">${correctVotes} من ${totalVoters} لاعب عرفوا من هو برا السالفة</p>
+            `;
+            
+            // عرض نتائج اللاعبين
+            scoreboard.innerHTML = '';
+            
+            // تحويل النقاط إلى مصفوفة وترتيبها تنازليًا حسب نقاط الجولة
+            const scoreArray = Object.entries(gameState.roundScores)
+                .sort((a, b) => b[1] - a[1]);
+            
+            scoreArray.forEach(([player, roundScore], index) => {
+                const isOutOfSalaf = player === outOfSalafPlayer;
+                const isTop = index < 3;
+                const totalScore = gameState.scores[player];
+                
+                const card = document.createElement('div');
+                card.className = 'result-card';
+                card.style.border = isTop ? `4px solid ${index === 0 ? 'var(--accent-color)' : index === 1 ? 'var(--primary-color)' : 'var(--secondary-color)'}` : '';
+                
+                card.innerHTML = `
+                    ${isTop ? `<div class="player-rank">${index + 1}</div>` : ''}
+                    <div class="player-name">${player}</div>
+                    <div class="player-role">${isOutOfSalaf ? 'برا السالفة' : 'داخل السالفة'}</div>
+                    <div class="points-badge">${roundScore} نقطة</div>
+                    <p style="margin-top: 15px; font-size: 1.1rem; color: #666;">إجمالي النقاط: <strong>${totalScore}</strong></p>
+                    ${isOutOfSalaf ? `<p style="margin-top: 10px; color: ${gameState.isOutOfSalafGuessCorrect ? 'var(--success-color)' : 'var(--secondary-color)'}; font-weight: bold;">${gameState.isOutOfSalafGuessCorrect ? '✓ خمن المشهور صح (+100 نقطة)' : '✗ لم يخمن المشهور صح'}</p>` : ''}
+                    ${!isOutOfSalaf && gameState.votes[player] === outOfSalafPlayer ? `<p style="margin-top: 10px; color: var(--success-color); font-weight: bold;">✓ عرف من هو برا السالفة (+50 نقطة)</p>` : ''}
+                    ${!isOutOfSalaf && gameState.votes[player] && gameState.votes[player] !== outOfSalafPlayer ? `<p style="margin-top: 10px; color: var(--secondary-color); font-weight: bold;">✗ لم يعرف من هو برا السالفة</p>` : ''}
+                `;
+                scoreboard.appendChild(card);
+            });
+            
+            // التحكم في إظهار زر الجولة التالية
+            if (gameState.currentRound >= gameState.totalRounds) {
+                nextRoundBtn.style.display = 'none';
+                nextRoundBtn.disabled = true;
+            } else {
+                nextRoundBtn.style.display = 'flex';
+                nextRoundBtn.disabled = false;
+            }
+        }
+
+        // الانتقال إلى الجولة التالية
+        function nextRound() {
+            // زيادة رقم الجولة
+            gameState.currentRound++;
+            
+            // اختيار مشهور جديد
+            gameState.celebrity = getRandomCelebrity();
+            
+            // تعيين لاعب "برا السالفة" عشوائيًا جديد
+            gameState.outOfSalafPlayerIndex = Math.floor(Math.random() * gameState.players.length);
+            
+            // إعادة تعيين المتغيرات الخاصة بالجولة فقط (مع الحفاظ على النقاط الكلية)
+            resetRound();
+            
+            // البدء في توزيع الأدوار للجولة الجديدة
+            showScreen('pass');
+            updatePassScreen();
+        }
+
+        // بدء لعبة جديدة
+        function newGame() {
+            // إعادة تعيين حالة اللعبة بالكامل
+            gameState.players = [];
+            gameState.currentRound = 1;
+            gameState.scores = {};
+            gameState.roundScores = {};
+            gameState.usedCelebrities = [];
+            gameState.votes = {};
+            gameState.currentVotes = {};
+            gameState.celebrity = "";
+            gameState.outOfSalafPlayerIndex = -1;
+            
+            // إعادة تعيين حقول الإدخال
+            generatePlayerNameInputs();
+            
+            // الانتقال إلى شاشة الإعداد
+            showScreen('setup');
+        }
+
+        // تشغيل اللعبة عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            initGame();
+        });
+    </script>
+</body>
+</html>
